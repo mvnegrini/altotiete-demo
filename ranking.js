@@ -67,6 +67,6 @@
     event.preventDefault();
     render();
   });
-  form.addEventListener("reset", () => queueMicrotask(render));
+  form.addEventListener("reset", () => setTimeout(render, 0));
   render();
 }());
