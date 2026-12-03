@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onde Investir Mogi — Demonstração</title>
+  <script src="ranking.js" defer></script>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #18342d; background: #f3f6f2; }
+    body { margin: 0; }
+    main { max-width: 60rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); }
+    p { line-height: 1.5; }
+    .panel { background: white; border: 1px solid #d5e2d9; border-radius: 1rem; padding: clamp(.9rem, 3vw, 1.5rem); }
+    form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; align-items: end; }
+    label { display: grid; gap: .35rem; min-width: 0; }
+    select, input, button { box-sizing: border-box; width: 100%; font: inherit; padding: .6rem; min-height: 2.75rem; border: 1px solid #798e83; border-radius: .4rem; color: inherit; background: white; }
+    button { color: #fff; background: #205441; cursor: pointer; }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    th, td { text-align: left; overflow-wrap: anywhere; padding: .65rem .3rem; border-bottom: 1px solid #d5e2d9; }
+    th:last-child, td:last-child { text-align: right; width: 25%; }
+    thead { background: #edf4ef; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Onde Investir Mogi</h1>
+    <p>Compare oportunidades por bairro e setor. Os seis cenários são demonstrativos.</p>
+    <section class="panel" aria-label="Ranking de oportunidades">
+      <form>
+        <label>Bairro
+          <select name="neighborhood"><option value="">Todos os bairros</option></select>
+        </label>
+        <label>Setor
+          <select name="sector"><option value="">Todos os setores</option></select>
+        </label>
+        <label>Pontuação mínima
+          <input name="minimum" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="0">
+        </label>
+        <button type="reset">Limpar filtros</button>
+      </form>
+      <p id="results-status" role="status"></p>
+      <table aria-label="Cenários demonstrativos por pontuação">
+        <thead><tr><th scope="col">Bairro</th><th scope="col">Setor</th><th scope="col">Pontuação</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <noscript>Ative o JavaScript para consultar o ranking.</noscript>
+    </section>
+  </main>
+</body>
+</html>
